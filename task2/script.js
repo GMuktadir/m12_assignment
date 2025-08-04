@@ -104,53 +104,7 @@ function deleteTodo(index){
     
 }
 
-// Update todo
-function updateTodo(index) {
-    // Get the current todo text
-    const currentTodo = todos[index];
-    
-    // Create an input field for editing
-    const input = document.createElement('input');
-    input.type = 'text';
-    input.value = currentTodo; //current todo item in input field
-    input.className = 'form-control';
-    
-    // Get the list item to be updated
-    const li = todoList.children[index];
-    li.innerHTML = ''; // Clear existing content
-    li.appendChild(input);
-    
-    // Create save button
-    const saveBtn = document.createElement('button');
-    saveBtn.className = 'btn btn-success btn-sm';
-    saveBtn.textContent = 'Update';
-    
-    // Create cancel button
-    const cancelBtn = document.createElement('button');
-    cancelBtn.className = 'btn btn-secondary btn-sm';
-    cancelBtn.textContent = 'Cancel';
-    
-    // Append buttons
-    li.appendChild(saveBtn);
-    li.appendChild(cancelBtn);
-    
-    // Save button event listener
-    saveBtn.addEventListener('click', () => {
-        const newText = input.value.trim();
-        if (newText === '') {
-            alert('Empty field! Input todo items');
-            return;
-        }
-        todos[index] = newText;
-        renderTodos();
-    });
-    
-    // Cancel button event listener
-    cancelBtn.addEventListener('click', () => {
-        renderTodos();
-    });
-    
-}
+
 // end update todo
 
 todoForm.addEventListener('submit',function(e){
