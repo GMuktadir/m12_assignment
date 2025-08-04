@@ -11,20 +11,16 @@ let todos=[];
 //Task counter
 let taskcounter=0;
 
-
 function renderTodos(){
     //clear existing list
     todoList.innerHTML='';
-
     todos.forEach((todo,index) => {
         const li=document.createElement('li');
         li.className="list-group-item d-flex justify-content-between align-items-center";
         li.textContent=todo;
         
-
         // Create button container
         const buttonContainer = document.createElement('div');
-
         
         //Create a delete button 
         const deleteBtn=document.createElement("button");
@@ -88,6 +84,7 @@ function addTodo(todoText){
     }
 
     todos.push(todoText.trim());
+    showAlert('Task added successfully..', 'success');
     //task counter
     taskcounter++;
     updateTaskCount();
@@ -97,16 +94,15 @@ function addTodo(todoText){
 //Delete todo
 function deleteTodo(index){
     todos.splice(index,1);
+    //alert
+    showAlert('Deleted successfully', 'success');
    //task counter
     taskcounter--;
     updateTaskCount();
     renderTodos();
-    
 }
 
-
-// end update todo
-
+//add task submit button listener
 todoForm.addEventListener('submit',function(e){
     e.preventDefault();
     addTodo(todoInput.value);
